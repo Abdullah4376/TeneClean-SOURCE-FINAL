@@ -1,0 +1,68 @@
+.wrap { background: var(--color-bg); }
+.rating { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--color-muted); margin-bottom: 40px; font-size: 0.95rem; }
+.stars { color: #fbbf24; letter-spacing: 2px; }
+.carousel { position: relative; max-width: 780px; margin: 0 auto; }
+.track { position: relative; min-height: 300px; }
+.card {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  padding: 44px 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  text-align: center;
+}
+.card.active { opacity: 1; transform: translateY(0); pointer-events: auto; position: relative; }
+.card .stars { font-size: 1.2rem; margin-bottom: 20px; }
+.quote { font-size: 1.15rem; line-height: 1.6; color: var(--color-text); margin: 0 0 28px; font-style: italic; }
+.author { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.name { font-weight: 700; color: var(--color-primary); text-align: left; }
+.role { font-size: 0.85rem; color: var(--color-muted); text-align: left; }
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 3;
+  transition: transform var(--transition), background var(--transition);
+}
+.arrow:hover { background: var(--color-accent); color: #fff; }
+.arrowLeft { left: -22px; }
+.arrowRight { right: -22px; }
+
+.dots { display: flex; gap: 10px; justify-content: center; margin-top: 28px; }
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  padding: 0;
+  transition: all var(--transition);
+}
+.dotActive { background: var(--color-accent); width: 28px; border-radius: 5px; }
+
+@media (max-width: 720px) {
+  .card { padding: 32px 24px; }
+  .arrowLeft { left: 4px; }
+  .arrowRight { right: 4px; }
+}
